@@ -29,6 +29,18 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
   bool _placing = false;
 
   @override
+  void initState() {
+    super.initState();
+    // Ikuti jenis layanan yang dipilih saat meracik bila seluruh item sepakat.
+    final types = ref
+        .read(cartProvider)
+        .map((item) => item.serviceType)
+        .whereType<ServiceType>()
+        .toSet();
+    if (types.length == 1) _serviceType = types.first;
+  }
+
+  @override
   void dispose() {
     _tableController.dispose();
     _noteController.dispose();
@@ -661,14 +673,27 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                           ),
                           const SizedBox(width: 8),
                           Expanded(
-                            child: Text(
-                              item.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 12,
-                                color: AppColors.brownSoft,
-                              ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: AppColors.brownSoft,
+                                  ),
+                                ),
+                                if (item.customization.isNotEmpty)
+                                  Text(
+                                    item.customization,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context).textTheme.bodySmall
+                                        ?.copyWith(fontSize: 9.5),
+                                  ),
+                              ],
                             ),
                           ),
                           Text(
@@ -720,7 +745,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
           border: Border(top: BorderSide(color: AppColors.border)),
           boxShadow: [
             BoxShadow(
-              color: Color(0x1438251D),
+              color: Color(0x1424261F),
               blurRadius: 24,
               offset: Offset(0, -8),
             ),

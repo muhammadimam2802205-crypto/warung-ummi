@@ -39,6 +39,7 @@ dependencies:
   intl: ^0.20.2
   shared_preferences: ^2.5.6
   image_picker: ^1.2.4
+  webview_flutter: ^4.14.1
 
 dev_dependencies:
   flutter_test:
@@ -65,6 +66,7 @@ flutter:
   assets:
     - assets/images/products/
     - assets/images/brand/
+    - assets/web/assembly/
 
   fonts:
     - family: Poppins

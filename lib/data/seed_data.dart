@@ -119,6 +119,12 @@ class SeedData {
         emoji: '🥤',
         sortOrder: 12,
       ),
+      Category(
+        id: 'cat-es-cokelat',
+        name: 'Es Cokelat',
+        emoji: '🍫',
+        sortOrder: 13,
+      ),
     ];
 
     const products = <Product>[
@@ -392,6 +398,26 @@ class SeedData {
           ProductVariant(
             id: 'kurma-pisang',
             name: 'Kurma Pisang',
+            priceDelta: 5000,
+          ),
+        ],
+      ),
+      Product(
+        id: 'prod-es-cokelat',
+        categoryId: 'cat-es-cokelat',
+        name: 'Es Cokelat',
+        description:
+            'Es cokelat pekat yang dituang berlapis dengan susu, boba, dan whipped cream.',
+        price: 8000,
+        emoji: '🍫',
+        sortOrder: 13,
+        variants: [
+          ProductVariant(id: 'escokelat-original', name: 'Original'),
+          ProductVariant(id: 'escokelat-susu', name: 'Susu', priceDelta: 2000),
+          ProductVariant(id: 'escokelat-boba', name: 'Boba', priceDelta: 3000),
+          ProductVariant(
+            id: 'escokelat-special',
+            name: 'Special',
             priceDelta: 5000,
           ),
         ],

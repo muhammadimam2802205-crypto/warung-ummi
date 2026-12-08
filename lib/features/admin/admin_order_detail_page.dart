@@ -457,6 +457,17 @@ class AdminOrderDetailPage extends ConsumerWidget {
                                 order.items[i].variantName!,
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
+                            if (order.items[i].customization.isNotEmpty)
+                              Text(
+                                order.items[i].customization,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      fontSize: 10.5,
+                                      color: AppColors.terracottaDark,
+                                    ),
+                              ),
                             if (order.items[i].note.isNotEmpty)
                               Text(
                                 'Catatan: ${order.items[i].note}',
@@ -712,7 +723,7 @@ class _OrderHero extends StatelessWidget {
       child: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF3B2A1F), AppColors.espresso],
+            colors: [Color(0xFF3A3D33), AppColors.espresso],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),

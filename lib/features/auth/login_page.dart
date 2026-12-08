@@ -11,7 +11,10 @@ import 'widgets/login_hero.dart';
 /// melayang → kartu login cream yang terangkat. Seluruh form berada langsung
 /// di halaman ini agar bisa dipakai dalam satu layar, tanpa bottom sheet.
 class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
+  const LoginPage({super.key, this.next});
+
+  /// Halaman yang ingin dituju sebelum login (mis. `/cart`).
+  final String? next;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +31,7 @@ class LoginPage extends StatelessWidget {
         : (size.width * 0.54).clamp(185.0, 244.0);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF150B05),
+      backgroundColor: const Color(0xFF171A14),
       resizeToAvoidBottomInset: true,
       body: Stack(
         children: <Widget>[
@@ -73,10 +76,10 @@ class LoginPage extends StatelessWidget {
                                 foodWidth: foodWidth,
                               ),
                               SizedBox(height: compact ? 8 : 16),
-                              const Reveal(
+                              Reveal(
                                 index: 2,
                                 offset: 0.08,
-                                child: LoginCard(),
+                                child: LoginCard(next: next),
                               ),
                             ],
                           ),

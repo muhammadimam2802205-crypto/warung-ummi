@@ -43,7 +43,7 @@ class _StyleGuidePageState extends State<StyleGuidePage> {
               padding: const EdgeInsets.fromLTRB(18, 18, 18, 17),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFF3B2A1F), AppColors.espresso],
+                  colors: [Color(0xFF3A3D33), AppColors.espresso],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),

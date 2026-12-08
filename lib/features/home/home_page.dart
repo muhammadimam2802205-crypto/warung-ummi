@@ -46,17 +46,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   void _quickAdd(Product product) {
-    if (product.variants.isNotEmpty) {
-      _openProduct(product);
-      return;
-    }
-    ref.read(cartProvider.notifier).addItem(product);
-    showAppSnack(
-      context,
-      '${product.name} masuk keranjang',
-      actionLabel: 'Lihat',
-      onAction: () => context.go('/cart'),
-    );
+    context.push('/assemble/${product.id}');
   }
 
   void _showNotifications() {
@@ -895,7 +885,7 @@ class _PromoTicker extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 13),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF3B2A1F), AppColors.espresso],
+          colors: [Color(0xFF3A3D33), AppColors.espresso],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
         ),
@@ -1042,10 +1032,10 @@ class _HeroBanner extends StatelessWidget {
       radius: 30,
       strokeWidth: 1.3,
       colors: const <Color>[
-        Color(0x66C6A05B),
-        Color(0xB3FFE6A8),
-        Color(0x66BE5B37),
-        Color(0x66C6A05B),
+        Color(0x66B0915B),
+        Color(0xB3E6D8AE),
+        Color(0x66526A45),
+        Color(0x66B0915B),
       ],
       child: ClipRRect(
         borderRadius: BorderRadius.circular(30),
@@ -1058,12 +1048,12 @@ class _HeroBanner extends StatelessWidget {
               children: [
                 const Positioned.fill(
                   child: AuroraBackdrop(
-                    baseColors: <Color>[Color(0xFF3B2A1F), AppColors.espresso],
+                    baseColors: <Color>[Color(0xFF3A3D33), AppColors.espresso],
                     colors: <Color>[
-                      Color(0xFF8E4A2F),
+                      Color(0xFF6E8A5A),
                       AppColors.terracotta,
                       AppColors.gold,
-                      Color(0xFF6B3A24),
+                      Color(0xFF4B6040),
                     ],
                     duration: Duration(seconds: 28),
                     showParticles: true,
@@ -1076,7 +1066,7 @@ class _HeroBanner extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [Color(0x002A1B13), Color(0x662A1B13)],
+                        colors: [Color(0x0024261F), Color(0x6624261F)],
                       ),
                     ),
                   ),
@@ -1135,7 +1125,7 @@ class _HeroBanner extends StatelessWidget {
                                         fontSize: 8,
                                         fontWeight: FontWeight.w900,
                                         letterSpacing: 0.9,
-                                        color: Color(0xFFF0D5A8),
+                                        color: Color(0xFFE9E3CF),
                                       ),
                                     ),
                                   ),
@@ -1151,7 +1141,7 @@ class _HeroBanner extends StatelessWidget {
                                 height: 1.14,
                                 fontWeight: FontWeight.w600,
                                 letterSpacing: -0.5,
-                                color: Color(0xFFFFF6E8),
+                                color: Color(0xFFFBFAF3),
                               ),
                             ),
                             const SizedBox(height: 9),
@@ -1275,9 +1265,9 @@ class _HeroEmblem extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: const LinearGradient(
                   colors: [
-                    Color(0xFFE8C77E),
+                    Color(0xFFD8C08A),
                     AppColors.gold,
-                    Color(0xFFA8843E),
+                    Color(0xFF8C6A2F),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
@@ -1325,7 +1315,7 @@ class _HeroEmblem extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF3B2A1F), AppColors.espresso],
+                    colors: [Color(0xFF3A3D33), AppColors.espresso],
                   ),
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
@@ -1388,7 +1378,7 @@ class _ServicePill extends StatelessWidget {
             style: const TextStyle(
               fontSize: 9,
               fontWeight: FontWeight.w700,
-              color: Color(0xE6FFF3E2),
+              color: Color(0xE6F4EFE2),
             ),
           ),
         ],
@@ -1427,7 +1417,7 @@ class _CategoryTile extends StatelessWidget {
                   height: 46,
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [AppColors.beigeSoft, Color(0xFFE8D8D3)],
+                      colors: [AppColors.beigeSoft, Color(0xFFDCE3D2)],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),

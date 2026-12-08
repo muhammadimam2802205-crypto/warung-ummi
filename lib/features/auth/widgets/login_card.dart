@@ -14,7 +14,10 @@ import 'login_field.dart';
 /// Semua fungsi autentikasi tetap memakai [authProvider] yang sudah ada:
 /// login email/nomor HP, ingat sesi, lupa kata sandi, dan masuk sebagai tamu.
 class LoginCard extends ConsumerStatefulWidget {
-  const LoginCard({super.key});
+  const LoginCard({super.key, this.next});
+
+  /// Tujuan setelah login berhasil (mis. `/cart`).
+  final String? next;
 
   @override
   ConsumerState<LoginCard> createState() => _LoginCardState();
@@ -90,10 +93,31 @@ class _LoginCardState extends ConsumerState<LoginCard> {
   void _loginAsGuest() {
     if (_loading) return;
     FocusScope.of(context).unfocus();
+    // Sudah menjadi tamu: cukup kembali menjelajah menu.
+    if (ref.read(authProvider) != null) {
+      context.go('/home');
+      return;
+    }
     final error = ref.read(authProvider.notifier).loginAsGuest();
     if (error != null && mounted) {
       setState(() => _error = error);
+      return;
     }
+    if (mounted) context.go('/home');
+  }
+
+  String get _nextLabel {
+    final next = widget.next;
+    if (next == null) return 'pesanan Anda';
+    if (next.startsWith('/cart')) return 'keranjang';
+    if (next.startsWith('/checkout')) return 'checkout';
+    if (next.startsWith('/orders')) return 'pesanan';
+    if (next.startsWith('/profile')) return 'profil';
+    if (next.startsWith('/addresses')) return 'alamat';
+    if (next.startsWith('/assemble') || next.startsWith('/product')) {
+      return 'pemesanan';
+    }
+    return 'halaman berikutnya';
   }
 
   void _showForgotPassword() {
@@ -171,12 +195,12 @@ class _LoginCardState extends ConsumerState<LoginCard> {
         border: Border.all(color: Colors.white.withValues(alpha: 0.7)),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: const Color(0x99140A04).withValues(alpha: 0.6),
+            color: const Color(0x9910140E).withValues(alpha: 0.6),
             blurRadius: 44,
             offset: const Offset(0, 22),
           ),
           const BoxShadow(
-            color: Color(0x4D140A04),
+            color: Color(0x4D10140E),
             blurRadius: 12,
             offset: Offset(0, 4),
           ),
@@ -241,6 +265,41 @@ class _LoginCardState extends ConsumerState<LoginCard> {
                       ],
                     ),
                   ),
+                  if (widget.next != null) ...[
+                    const SizedBox(height: 14),
+                    Container(
+                      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.terracottaSoft,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: AppColors.terracotta.withValues(alpha: 0.24),
+                        ),
+                      ),
+                      child: Row(
+                        children: <Widget>[
+                          const Icon(
+                            Icons.lock_outline_rounded,
+                            size: 18,
+                            color: AppColors.terracottaDark,
+                          ),
+                          const SizedBox(width: 9),
+                          Expanded(
+                            child: Text(
+                              'Masuk untuk melanjutkan ke $_nextLabel. '
+                              'Tamu hanya dapat melihat menu.',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                height: 1.4,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.terracottaDark,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 18),
                   Reveal(
                     index: 4,
@@ -367,11 +426,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
                       loading: _loading,
                       trailingIcon: Icons.arrow_forward_rounded,
                       trailingIconInCircle: true,
-                      gradient: const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: <Color>[Color(0xFFA65D3F), Color(0xFF85452F)],
-                      ),
+                      gradient: AppColors.primaryGradient,
                       onPressed: _submit,
                     ),
                   ),
@@ -390,10 +445,10 @@ class _LoginCardState extends ConsumerState<LoginCard> {
                         child: OutlinedButton(
                           onPressed: _loading ? null : _loginAsGuest,
                           style: OutlinedButton.styleFrom(
-                            backgroundColor: Colors.white,
+                            backgroundColor: AppColors.surface,
                             foregroundColor: AppColors.brown,
                             disabledForegroundColor: AppColors.muted,
-                            side: const BorderSide(color: Color(0xFFF0E2D2)),
+                            side: const BorderSide(color: AppColors.border),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(
                                 AppRadii.field,
@@ -415,7 +470,7 @@ class _LoginCardState extends ConsumerState<LoginCard> {
                               SizedBox(width: 9),
                               Flexible(
                                 child: Text(
-                                  'Masuk sebagai tamu',
+                                  'Masuk sebagai tamu (lihat menu)',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -444,7 +499,11 @@ class _LoginCardState extends ConsumerState<LoginCard> {
                         TextButton(
                           onPressed: _loading
                               ? null
-                              : () => context.push('/register'),
+                              : () => context.push(
+                                  widget.next == null
+                                      ? '/register'
+                                      : '/register?next=${Uri.encodeComponent(widget.next!)}',
+                                ),
                           style: TextButton.styleFrom(
                             foregroundColor: AppColors.terracottaDark,
                             padding: const EdgeInsets.symmetric(horizontal: 6),

@@ -13,15 +13,28 @@ class CustomerShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final cartCount = ref.watch(cartCountProvider);
+    final user = ref.watch(authProvider);
+    final isGuest = user == null || user.isGuest;
+    final cartCount = isGuest ? 0 : ref.watch(cartCountProvider);
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: _FloatingNavBar(
         selectedIndex: navigationShell.currentIndex,
-        onSelected: (index) => navigationShell.goBranch(
-          index,
-          initialLocation: index == navigationShell.currentIndex,
-        ),
+        onSelected: (index) {
+          if (isGuest && index >= 2) {
+            final target = switch (index) {
+              2 => '/cart',
+              3 => '/orders',
+              _ => '/profile',
+            };
+            context.go('/login?next=${Uri.encodeComponent(target)}');
+            return;
+          }
+          navigationShell.goBranch(
+            index,
+            initialLocation: index == navigationShell.currentIndex,
+          );
+        },
         items: [
           const _NavItem(
             icon: Icons.home_outlined,
@@ -133,7 +146,7 @@ class _FloatingNavBar extends StatelessWidget {
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFFFFFDF9), AppColors.surfaceAlt],
+            colors: [AppColors.surface, AppColors.surfaceAlt],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -158,11 +171,7 @@ class _FloatingNavBar extends StatelessWidget {
                   width: itemWidth,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFFB96D43), Color(0xFF8A4429)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                      gradient: AppColors.primaryGradient,
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(

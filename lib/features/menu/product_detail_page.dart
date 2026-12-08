@@ -23,6 +23,7 @@ class ProductDetailPage extends ConsumerStatefulWidget {
 class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
   int _qty = 1;
   int _variantIndex = 0;
+  ServiceType _serviceType = ServiceType.takeaway;
   final TextEditingController _noteController = TextEditingController();
 
   @override
@@ -31,21 +32,18 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
     super.dispose();
   }
 
-  void _addToCart(Product product, ProductVariant? variant) {
-    ref
-        .read(cartProvider.notifier)
-        .addItem(
-          product,
-          variant: variant,
-          qty: _qty,
-          note: _noteController.text.trim(),
-        );
-    showAppSnack(
-      context,
-      '${product.name} masuk keranjang',
-      actionLabel: 'Lihat',
-      onAction: () => context.go('/cart'),
+  void _openAssembly(Product product, ProductVariant? variant) {
+    final note = _noteController.text.trim();
+    final uri = Uri(
+      path: '/assemble/${product.id}',
+      queryParameters: {
+        'service': _serviceType.name,
+        if (variant != null) 'variant': variant.id,
+        'qty': '$_qty',
+        if (note.isNotEmpty) 'note': note,
+      },
     );
+    context.push(uri.toString());
   }
 
   @override
@@ -56,6 +54,8 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
         .firstOrNull;
     final settings = ref.watch(settingsProvider);
     final cartCount = ref.watch(cartCountProvider);
+    final user = ref.watch(authProvider);
+    final isGuest = user == null || user.isGuest;
 
     if (product == null) {
       return Scaffold(
@@ -85,7 +85,9 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
         ? 'Stok Habis'
         : !settings.isOpen
         ? 'Kedai Sedang Tutup'
-        : 'Tambah ke Keranjang';
+        : isGuest
+        ? 'Masuk untuk Memesan'
+        : 'Racik & Pesan';
 
     return Scaffold(
       body: Stack(
@@ -120,7 +122,7 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
-                            colors: [Color(0x00FFFFFF), Color(0x332A1B13)],
+                            colors: [Color(0x0024261F), Color(0x3324261F)],
                           ),
                         ),
                       ),
@@ -312,20 +314,65 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
                       ),
                     ],
                     const SizedBox(height: 22),
+                    Row(
+                      children: [
+                        const Text(
+                          'Metode Pesanan',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.brown,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Wadah otomatis',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.end,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        for (final type in ServiceType.values) ...[
+                          Expanded(
+                            child: _ServiceOption(
+                              type: type,
+                              selected: _serviceType == type,
+                              onTap: () => setState(() => _serviceType = type),
+                            ),
+                          ),
+                          if (type != ServiceType.values.last)
+                            const SizedBox(width: 8),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 22),
                     if (product.variants.isNotEmpty) ...[
                       Row(
                         children: [
-                          const Text(
-                            'Pilih Varian',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.brown,
+                          const Expanded(
+                            child: Text(
+                              'Pilih Varian',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.brown,
+                              ),
                             ),
                           ),
-                          const Spacer(),
+                          const SizedBox(width: 12),
                           Text(
                             'Wajib dipilih',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ],
@@ -454,8 +501,12 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
                     const Spacer(),
                     _GlassButton(
                       icon: Icons.shopping_bag_outlined,
-                      badgeCount: cartCount,
-                      onTap: () => context.go('/cart'),
+                      badgeCount: isGuest ? 0 : cartCount,
+                      onTap: () => isGuest
+                          ? context.push(
+                              '/login?next=${Uri.encodeComponent('/cart')}',
+                            )
+                          : context.go('/cart'),
                     ),
                   ],
                 ),
@@ -470,7 +521,7 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
           border: Border(top: BorderSide(color: AppColors.border)),
           boxShadow: [
             BoxShadow(
-              color: Color(0x1438251D),
+              color: Color(0x1424261F),
               blurRadius: 24,
               offset: Offset(0, -8),
             ),
@@ -511,12 +562,93 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
                 enabled: canAdd,
                 child: AppButton(
                   label: buttonLabel,
-                  icon: Icons.shopping_bag_outlined,
-                  onPressed: canAdd ? () => _addToCart(product, variant) : null,
+                  icon: isGuest
+                      ? Icons.lock_outline_rounded
+                      : Icons.auto_awesome_rounded,
+                  onPressed: canAdd
+                      ? () => isGuest
+                            ? context.push(
+                                '/login?next=${Uri.encodeComponent('/product/${product.id}')}',
+                              )
+                            : _openAssembly(product, variant)
+                      : null,
                 ),
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ServiceOption extends StatelessWidget {
+  const _ServiceOption({
+    required this.type,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final ServiceType type;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = switch (type) {
+      ServiceType.dineIn => Icons.restaurant_rounded,
+      ServiceType.takeaway => Icons.shopping_bag_outlined,
+      ServiceType.delivery => Icons.delivery_dining_outlined,
+    };
+    return Material(
+      color: selected ? AppColors.espresso : AppColors.surface,
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: AppMotion.fast,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: selected ? AppColors.espresso : AppColors.border,
+            ),
+          ),
+          child: Column(
+            children: [
+              Icon(
+                icon,
+                size: 18,
+                color: selected ? AppColors.gold : AppColors.terracotta,
+              ),
+              const SizedBox(height: 5),
+              Text(
+                type.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: selected ? AppColors.white : AppColors.brown,
+                ),
+              ),
+              const SizedBox(height: 1),
+              Text(
+                type.description,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 8.5,
+                  height: 1.2,
+                  color: selected
+                      ? AppColors.white.withValues(alpha: 0.72)
+                      : AppColors.muted,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

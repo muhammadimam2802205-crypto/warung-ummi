@@ -144,9 +144,9 @@ class _HeroFoodCard extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: <Color>[
-                      Color(0x1A2A1B13),
-                      Color(0x002A1B13),
-                      Color(0xD92A1B13),
+                      Color(0x1A171A14),
+                      Color(0x00171A14),
+                      Color(0xD9171A14),
                     ],
                     stops: <double>[0, 0.48, 1],
                   ),
@@ -173,7 +173,7 @@ class _HeroFoodCard extends StatelessWidget {
                       Icon(
                         Icons.workspace_premium_rounded,
                         size: 12,
-                        color: Color(0xFFF6E7D2),
+                        color: Color(0xFFF0EDE2),
                       ),
                       SizedBox(width: 5),
                       Text(
@@ -182,7 +182,7 @@ class _HeroFoodCard extends StatelessWidget {
                           fontSize: 8.5,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.2,
-                          color: Color(0xFFF6E7D2),
+                          color: Color(0xFFF0EDE2),
                         ),
                       ),
                     ],
@@ -204,10 +204,10 @@ class _HeroFoodCard extends StatelessWidget {
                         fontSize: 19,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.4,
-                        color: Color(0xFFFFF6E8),
+                        color: Color(0xFFFBFAF3),
                         shadows: <Shadow>[
                           Shadow(
-                            color: Color(0x99301D14),
+                            color: Color(0x9924261F),
                             blurRadius: 12,
                             offset: Offset(0, 3),
                           ),
@@ -381,9 +381,9 @@ class _FoodCard extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: <Color>[
-                    Color(0x002A1B13),
-                    Color(0x002A1B13),
-                    Color(0xB32A1B13),
+                    Color(0x00171A14),
+                    Color(0x00171A14),
+                    Color(0xB3171A14),
                   ],
                   stops: <double>[0, 0.55, 1],
                 ),
@@ -403,7 +403,7 @@ class _FoodCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFFFFF6E8),
+                        color: Color(0xFFFBFAF3),
                       ),
                     ),
                   ),
@@ -505,9 +505,7 @@ class _OrderVisual extends StatelessWidget {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: <Color>[Color(0xFFB96D43), Color(0xFF85452F)],
-                    ),
+                    gradient: AppColors.primaryGradient,
                     borderRadius: BorderRadius.circular(15),
                     boxShadow: AppShadows.button,
                   ),
@@ -536,11 +534,11 @@ class _PhoneMockup extends StatelessWidget {
       height: 362,
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
-        color: const Color(0xFF2A1B13),
+        color: AppColors.espresso,
         borderRadius: BorderRadius.circular(36),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: const Color(0xFF2A1B13).withValues(alpha: 0.4),
+            color: AppColors.espresso.withValues(alpha: 0.4),
             blurRadius: 34,
             offset: const Offset(0, 20),
           ),
@@ -610,9 +608,7 @@ class _PhoneMockup extends StatelessWidget {
                 height: 35,
                 margin: const EdgeInsets.fromLTRB(10, 0, 10, 12),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: <Color>[Color(0xFFB96D43), Color(0xFF85452F)],
-                  ),
+                  gradient: AppColors.primaryGradient,
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: <BoxShadow>[
                     BoxShadow(

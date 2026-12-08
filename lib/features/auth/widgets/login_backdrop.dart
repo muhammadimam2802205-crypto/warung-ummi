@@ -25,9 +25,9 @@ class LoginBackdrop extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: <Color>[
-                  Color(0xFF1D110A),
-                  Color(0xFF2E1B11),
-                  Color(0xFF150B05),
+                  Color(0xFF1E211A),
+                  Color(0xFF2A2E24),
+                  Color(0xFF171A14),
                 ],
                 stops: <double>[0, 0.48, 1],
               ),
@@ -45,7 +45,7 @@ class LoginBackdrop extends StatelessWidget {
                 imageFilter: ui.ImageFilter.blur(sigmaX: 12, sigmaY: 12),
                 child: ColorFiltered(
                   colorFilter: const ColorFilter.mode(
-                    Color(0x55C65A1A),
+                    Color(0x55A9762F),
                     BlendMode.overlay,
                   ),
                   child: Image.asset(
@@ -67,9 +67,9 @@ class LoginBackdrop extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: <Color>[
-                  Color(0xE6120804),
-                  Color(0x73120804),
-                  Color(0xF50E0603),
+                  Color(0xE61A1D16),
+                  Color(0x731A1D16),
+                  Color(0xF5161912),
                 ],
                 stops: <double>[0, 0.45, 1],
               ),
@@ -85,7 +85,7 @@ class LoginBackdrop extends StatelessWidget {
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
-                  colors: <Color>[Color(0x2ED6A66A), Color(0x00D6A66A)],
+                  colors: <Color>[Color(0x2EB0915B), Color(0x00B0915B)],
                 ),
               ),
             ),

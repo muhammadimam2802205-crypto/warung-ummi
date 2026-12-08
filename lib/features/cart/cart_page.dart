@@ -306,6 +306,33 @@ class _CartItemCard extends ConsumerWidget {
                     compact: true,
                   ),
                 ],
+                if (item.customization.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.only(top: 1),
+                        child: Icon(
+                          Icons.auto_awesome_rounded,
+                          size: 11,
+                          color: AppColors.terracotta,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          item.customization,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(
+                            context,
+                          ).textTheme.bodySmall?.copyWith(fontSize: 10),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
                 if (item.note.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Text(

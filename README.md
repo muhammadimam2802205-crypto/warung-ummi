@@ -45,6 +45,29 @@ Akun berikut tersedia pada data awal aplikasi:
 Registrasi dari aplikasi **hanya membuat akun pelanggan**; akun admin tidak dapat
 dibuat dari halaman daftar.
 
+## Mode Tamu
+
+Tombol **Masuk sebagai tamu (lihat menu)** membuat sesi tamu lokal tanpa perlu
+mendaftar. Aturannya:
+
+| Area | Tamu | Pelanggan |
+|---|---|---|
+| Home, menu, detail produk | ✅ Lihat | ✅ Lihat |
+| Keranjang, checkout, racik pesanan | 🔒 Wajib masuk | ✅ |
+| Pesanan, profil, alamat | 🔒 Wajib masuk | ✅ |
+
+Saat tamu membuka area terproteksi, aplikasi mengarahkan ke login dengan
+parameter `next`, lalu kembali ke halaman yang dituju setelah masuk. Badge
+keranjang disembunyikan untuk tamu dan tombol pemesanan berubah menjadi
+**Masuk untuk Memesan**.
+
+## Palet Warna
+
+Tema Flutter memakai palet **oat & moss** yang lebih natural: kertas gandum
+`#F2F0E6`, permukaan `#FBFAF3`, tinta zaitun `#24261F`, aksen hijau lumut
+`#526A45`, dan aksen gelap `#3D5235`. Warna ilustrasi makanan/wadah tetap
+dipertahankan agar terlihat alami.
+
 ## Fitur Utama
 
 **Pelanggan**

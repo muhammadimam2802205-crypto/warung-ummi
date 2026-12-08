@@ -109,6 +109,10 @@ class AppUser {
     required this.createdAt,
   });
 
+  /// Email penanda akun tamu lokal. Akun ini boleh melihat menu, tetapi
+  /// tidak boleh masuk ke keranjang, checkout, pesanan, atau profil.
+  static const guestEmail = 'tamu@kedaiummi.local';
+
   final String id;
   final String name;
   final String email;
@@ -116,6 +120,12 @@ class AppUser {
   final String password;
   final UserRole role;
   final DateTime createdAt;
+
+  /// True bila pengguna masuk lewat tombol "Masuk sebagai tamu".
+  bool get isGuest => email == guestEmail;
+
+  /// Tamu hanya boleh menjelajah menu; semua aksi pemesanan wajib akun asli.
+  bool get canOrder => !isGuest;
 
   AppUser copyWith({String? name, String? phone, String? password}) {
     return AppUser(
@@ -362,6 +372,8 @@ class CartItem {
     this.variantId,
     this.variantName,
     this.note = '',
+    this.customization = '',
+    this.serviceType,
   });
 
   final String id;
@@ -374,6 +386,10 @@ class CartItem {
   final int unitPrice;
   final int qty;
   final String note;
+
+  /// Ringkasan bahan hasil perakitan interaktif.
+  final String customization;
+  final ServiceType? serviceType;
 
   int get lineTotal => unitPrice * qty;
 
@@ -388,6 +404,8 @@ class CartItem {
     unitPrice: unitPrice,
     qty: qty ?? this.qty,
     note: note,
+    customization: customization,
+    serviceType: serviceType,
   );
 
   factory CartItem.fromJson(Map<String, dynamic> json) => CartItem(
@@ -401,6 +419,10 @@ class CartItem {
     unitPrice: json['unitPrice'] as int? ?? 0,
     qty: json['qty'] as int? ?? 1,
     note: json['note'] as String? ?? '',
+    customization: json['customization'] as String? ?? '',
+    serviceType: ServiceType.values
+        .where((e) => e.name == json['serviceType'])
+        .firstOrNull,
   );
 
   Map<String, dynamic> toJson() => {
@@ -414,6 +436,8 @@ class CartItem {
     'unitPrice': unitPrice,
     'qty': qty,
     'note': note,
+    'customization': customization,
+    'serviceType': serviceType?.name,
   };
 }
 
@@ -623,6 +647,8 @@ class OrderItem {
     this.image = '',
     this.variantName,
     this.note = '',
+    this.customization = '',
+    this.serviceType,
   });
 
   final String productId;
@@ -633,6 +659,8 @@ class OrderItem {
   final int unitPrice;
   final int qty;
   final String note;
+  final String customization;
+  final ServiceType? serviceType;
 
   int get lineTotal => unitPrice * qty;
 
@@ -645,6 +673,10 @@ class OrderItem {
     unitPrice: json['unitPrice'] as int? ?? 0,
     qty: json['qty'] as int? ?? 1,
     note: json['note'] as String? ?? '',
+    customization: json['customization'] as String? ?? '',
+    serviceType: ServiceType.values
+        .where((e) => e.name == json['serviceType'])
+        .firstOrNull,
   );
 
   Map<String, dynamic> toJson() => {
@@ -656,6 +688,8 @@ class OrderItem {
     'unitPrice': unitPrice,
     'qty': qty,
     'note': note,
+    'customization': customization,
+    'serviceType': serviceType?.name,
   };
 }
 

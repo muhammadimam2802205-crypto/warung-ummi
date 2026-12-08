@@ -7,79 +7,79 @@ import 'package:flutter/material.dart';
 /// ---------------------------------------------------------------
 
 class AppColors {
-  // Canvas — warm cream, hangat dan lembut seperti referensi login.
-  static const cream = Color(0xFFFFF8EF);
-  static const creamDeep = Color(0xFFF2E5D5);
-  static const beige = Color(0xFFE8D8C8);
-  static const beigeSoft = Color(0xFFFBF0E3);
-  static const terracottaSoft = Color(0xFFF7E7D8);
+  // Canvas — kertas gandum yang tenang dan natural.
+  static const cream = Color(0xFFF2F0E6);
+  static const creamDeep = Color(0xFFEAE7DA);
+  static const beige = Color(0xFFDDD9C8);
+  static const beigeSoft = Color(0xFFF0EDE2);
+  static const terracottaSoft = Color(0xFFE3E8D6);
 
-  // Brand
-  static const terracotta = Color(0xFFA65D3F);
-  static const terracottaDark = Color(0xFF85452F);
-  static const gold = Color(0xFFD6A66A);
-  static const espresso = Color(0xFF2A1B13);
+  // Brand — zaitun lumut dengan aksen gandum.
+  static const terracotta = Color(0xFF526A45);
+  static const terracottaDark = Color(0xFF3D5235);
+  static const gold = Color(0xFFB0915B);
+  static const espresso = Color(0xFF24261F);
 
   // Text
-  static const brown = Color(0xFF38251D);
-  static const brownSoft = Color(0xFF6B5445);
-  static const muted = Color(0xFF9B8574);
+  static const brown = Color(0xFF24261F);
+  static const brownSoft = Color(0xFF4E5346);
+  static const muted = Color(0xFF858A79);
 
-  // Surface — putih hangat dengan sentuhan cream.
-  static const white = Color(0xFFFFFCF7);
+  // Surface — kertas terang dengan sentuhan gandum.
+  static const white = Color(0xFFFBFAF3);
   static const surface = white;
-  static const surfaceAlt = Color(0xFFFBF1E5);
-  static const border = Color(0xFFEADCCB);
-  static const borderStrong = Color(0xFFDCC7B2);
+  static const surfaceAlt = Color(0xFFF0EDE2);
+  static const border = Color(0xFFD7D2C0);
+  static const borderStrong = Color(0xFFC1BCA7);
 
   // Status
-  static const success = Color(0xFF37735A);
-  static const successSoft = Color(0xFFE6F1EA);
-  static const danger = Color(0xFFB24438);
-  static const dangerSoft = Color(0xFFF9E5E1);
-  static const warning = Color(0xFF9E7220);
-  static const warningSoft = Color(0xFFFAF0D9);
-  static const info = Color(0xFF3B6788);
-  static const infoSoft = Color(0xFFE6EEF4);
+  static const success = Color(0xFF4F7346);
+  static const successSoft = Color(0xFFE3EBDD);
+  static const danger = Color(0xFFA8503F);
+  static const dangerSoft = Color(0xFFF3E0DA);
+  static const warning = Color(0xFF8C6A2F);
+  static const warningSoft = Color(0xFFF2EAD7);
+  static const info = Color(0xFF4A6B7A);
+  static const infoSoft = Color(0xFFE2EBEF);
 
   // Utility
-  static const shadow = Color(0x1438251D);
-  static const scrim = Color(0x662A1B13);
+  static const shadow = Color(0x1424261F);
+  static const scrim = Color(0x6624261F);
   static const transparent = Colors.transparent;
 
   // Gradient siap pakai untuk tombol & elemen utama.
   static const primaryGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFFB96D43), Color(0xFF8A4429)],
+    colors: [Color(0xFF5C7750), Color(0xFF3D5235)],
   );
 
   static const espressoGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF3B2A1F), espresso],
+    colors: [Color(0xFF3A3D33), espresso],
   );
 
   static const cardGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFFFFFDF9), Color(0xFFFFF8EF), Color(0xFFFCF2E7)],
+    colors: [Color(0xFFFBFAF3), Color(0xFFF2F0E6), Color(0xFFEAE7DA)],
   );
 }
 
 class AppShadows {
   static const card = <BoxShadow>[
-    BoxShadow(color: Color(0x1438251D), blurRadius: 22, offset: Offset(0, 10)),
+    BoxShadow(color: Color(0x1424261F), blurRadius: 22, offset: Offset(0, 10)),
   ];
 
   static const float = <BoxShadow>[
-    BoxShadow(color: Color(0x2438251D), blurRadius: 34, offset: Offset(0, 16)),
-    BoxShadow(color: Color(0x1038251D), blurRadius: 8, offset: Offset(0, 3)),
+    BoxShadow(color: Color(0x2424261F), blurRadius: 34, offset: Offset(0, 16)),
+    BoxShadow(color: Color(0x1024261F), blurRadius: 8, offset: Offset(0, 3)),
   ];
 
   static const button = <BoxShadow>[
-    BoxShadow(color: Color(0x33A65D3F), blurRadius: 18, offset: Offset(0, 8)),
-    BoxShadow(color: Color(0x1438251D), blurRadius: 30, offset: Offset(0, 16)),
+    BoxShadow(color: Color(0x33526A45), blurRadius: 18, offset: Offset(0, 8)),
+    BoxShadow(color: Color(0x1424261F), blurRadius: 30, offset: Offset(0, 16)),
   ];
 }
 

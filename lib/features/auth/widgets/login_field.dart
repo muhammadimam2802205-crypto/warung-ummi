@@ -102,7 +102,7 @@ class LoginField extends StatelessWidget {
                 icon,
                 size: 20,
                 color: Color.lerp(
-                  const Color(0xFF9B8574),
+                  const Color(0xFF858A79),
                   AppColors.terracotta,
                   value,
                 ),

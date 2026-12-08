@@ -68,15 +68,13 @@ class _MenuPageState extends ConsumerState<MenuPage> {
   }
 
   void _quickAdd(Product product) {
-    if (product.variants.isNotEmpty) {
-      context.push(
-        '/product/${product.id}',
-        extra: 'product-image-${product.id}',
-      );
+    final user = ref.read(authProvider);
+    if (user == null || user.isGuest) {
+      final target = Uri.encodeComponent('/assemble/${product.id}');
+      context.push('/login?next=$target');
       return;
     }
-    ref.read(cartProvider.notifier).addItem(product);
-    showAppSnack(context, '${product.name} masuk keranjang');
+    context.push('/assemble/${product.id}');
   }
 
   @override
@@ -87,6 +85,8 @@ class _MenuPageState extends ConsumerState<MenuPage> {
         .toList();
     final cartCount = ref.watch(cartCountProvider);
     final settings = ref.watch(settingsProvider);
+    final user = ref.watch(authProvider);
+    final isGuest = user == null || user.isGuest;
     var products = ref.watch(productsProvider);
 
     if (_categoryId != null) {
@@ -151,13 +151,91 @@ class _MenuPageState extends ConsumerState<MenuPage> {
                     strokeWidth: 1.2,
                     child: IconCircleButton(
                       icon: Icons.shopping_bag_outlined,
-                      badgeCount: cartCount,
-                      onTap: () => context.go('/cart'),
+                      badgeCount: isGuest ? 0 : cartCount,
+                      onTap: () => isGuest
+                          ? context.push(
+                              '/login?next=${Uri.encodeComponent('/cart')}',
+                            )
+                          : context.go('/cart'),
                     ),
                   ),
                 ],
               ),
             ),
+            if (isGuest)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(13, 11, 10, 11),
+                  decoration: BoxDecoration(
+                    color: AppColors.terracottaSoft,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: AppColors.terracotta.withValues(alpha: 0.22),
+                    ),
+                  ),
+                  child: Row(
+                    children: <Widget>[
+                      Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: AppColors.terracotta.withValues(alpha: 0.14),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.visibility_outlined,
+                          size: 19,
+                          color: AppColors.terracottaDark,
+                        ),
+                      ),
+                      const SizedBox(width: 11),
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              'Mode tamu',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.terracottaDark,
+                              ),
+                            ),
+                            SizedBox(height: 2),
+                            Text(
+                              'Lihat menu sepuasnya. Masuk untuk memesan.',
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                height: 1.35,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.brownSoft,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      TextButton(
+                        onPressed: () => context.push(
+                          '/login?next=${Uri.encodeComponent('/menu')}',
+                        ),
+                        style: TextButton.styleFrom(
+                          foregroundColor: AppColors.terracottaDark,
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          minimumSize: const Size(0, 36),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          textStyle: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        child: const Text('Masuk'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             const SizedBox(height: 14),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),

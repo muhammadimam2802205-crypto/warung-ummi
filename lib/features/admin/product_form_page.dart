@@ -556,7 +556,7 @@ class _PhotoSection extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Color(0xB32A1B13)],
+                  colors: [Colors.transparent, Color(0xB324261F)],
                   stops: [0.45, 1],
                 ),
               ),

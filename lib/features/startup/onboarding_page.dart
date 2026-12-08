@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/brand_mark.dart';
+import '../../state/providers.dart';
 import 'onboarding_visuals.dart';
 
 class _SlideData {
@@ -44,16 +46,16 @@ const List<_SlideData> _slides = <_SlideData>[
 ];
 
 /// Pengenalan aplikasi: hanya tampil pada peluncuran pertama.
-class OnboardingPage extends StatefulWidget {
+class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key, this.initialPage = 0});
 
   final int initialPage;
 
   @override
-  State<OnboardingPage> createState() => _OnboardingPageState();
+  ConsumerState<OnboardingPage> createState() => _OnboardingPageState();
 }
 
-class _OnboardingPageState extends State<OnboardingPage> {
+class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   late final PageController _controller = PageController(
     initialPage: widget.initialPage.clamp(0, _slides.length - 1),
   );
@@ -75,7 +77,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
     await prefs.setBool('onboarding_seen', true);
     await prefs.setBool('onboarding_completed', true);
     if (!mounted) return;
-    context.go('/home');
+    final user = ref.read(authProvider);
+    context.go(user == null ? '/login' : '/home');
   }
 
   void _next() {

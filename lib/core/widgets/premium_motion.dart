@@ -11,17 +11,17 @@ import '../theme/app_theme.dart';
 /// ---------------------------------------------------------------
 
 const List<Color> _kAuroraPalette = <Color>[
-  Color(0xFFBE5B37),
-  Color(0xFFC6A05B),
-  Color(0xFF8E3D22),
-  Color(0xFF5E7C86),
+  Color(0xFF6E8A5A),
+  Color(0xFFB0915B),
+  Color(0xFF3D5235),
+  Color(0xFF6C7F73),
 ];
 
 const List<Color> _kGoldPalette = <Color>[
-  Color(0xFFC6A05B),
-  Color(0xFFFFE6A8),
-  Color(0xFFBE5B37),
-  Color(0xFFC6A05B),
+  Color(0xFFB0915B),
+  Color(0xFFE6D8AE),
+  Color(0xFF526A45),
+  Color(0xFFB0915B),
 ];
 
 double _fract(double value) => value - value.floor();
@@ -39,7 +39,7 @@ class AuroraBackdrop extends StatefulWidget {
   const AuroraBackdrop({
     super.key,
     this.child,
-    this.baseColors = const <Color>[Color(0xFF2B1E16), AppColors.espresso],
+    this.baseColors = const <Color>[Color(0xFF2E3328), AppColors.espresso],
     this.colors = _kAuroraPalette,
     this.duration = const Duration(seconds: 24),
     this.opacity = 1,

@@ -40,7 +40,7 @@ class ProfilePage extends ConsumerWidget {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF3B2A1F), AppColors.espresso],
+                    colors: [Color(0xFF3A3D33), AppColors.espresso],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -182,6 +182,7 @@ class ProfilePage extends ConsumerWidget {
     );
     if (confirmed) {
       ref.read(authProvider.notifier).logout();
+      if (context.mounted) context.go('/home');
     }
   }
 
@@ -342,7 +343,7 @@ class _IdentityHero extends StatelessWidget {
       child: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF3B2A1F), AppColors.espresso],
+            colors: [Color(0xFF3A3D33), AppColors.espresso],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),

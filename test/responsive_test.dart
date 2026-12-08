@@ -57,6 +57,19 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('menu tamu muat pada layar 360x640', (tester) async {
+    await pumpAppAt(tester, const Size(360, 640));
+    final guest = find.textContaining('Masuk sebagai tamu');
+    await tester.ensureVisible(guest);
+    await tester.tap(guest);
+    await tester.pumpAndSettle();
+
+    await openTab(tester, 'Menu');
+    expect(find.text('Menu Kami'), findsOneWidget);
+    expect(find.text('Mode tamu'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('home & menu pelanggan muat pada layar 360x640', (tester) async {
     await pumpAppAt(tester, const Size(360, 640));
     await login(tester, 'budi@mail.com', '123456');

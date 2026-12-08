@@ -44,17 +44,35 @@ void main() {
     expect(find.text('Selamat Datang 👋'), findsOneWidget);
     expect(find.text('Masuk'), findsWidgets);
     expect(find.text('Daftar Sekarang'), findsOneWidget);
-    expect(find.text('Masuk sebagai tamu'), findsOneWidget);
+    expect(find.textContaining('Masuk sebagai tamu'), findsOneWidget);
   });
 
   testWidgets('masuk sebagai tamu membuka home', (tester) async {
     await pumpApp(tester);
-    final guest = find.text('Masuk sebagai tamu');
+    final guest = find.textContaining('Masuk sebagai tamu');
     await tester.ensureVisible(guest);
     await tester.pumpAndSettle();
     await tester.tap(guest);
     await tester.pumpAndSettle();
     expect(find.textContaining('Mau makan apa'), findsOneWidget);
+  });
+
+  testWidgets('tamu diarahkan login saat membuka keranjang', (tester) async {
+    await pumpApp(tester);
+    final guest = find.textContaining('Masuk sebagai tamu');
+    await tester.ensureVisible(guest);
+    await tester.pumpAndSettle();
+    await tester.tap(guest);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Keranjang').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Selamat Datang 👋'), findsOneWidget);
+    expect(
+      find.textContaining('Masuk untuk melanjutkan ke keranjang'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('login admin membuka dashboard', (tester) async {

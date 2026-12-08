@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -9,20 +10,21 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/food_plate.dart';
 import '../../core/widgets/premium_motion.dart';
+import '../../state/providers.dart';
 
 /// Splash sinematik Kedai Ummi.
 ///
 /// Urutan: latar hangat → logo (scale + fade) → tagline → foto makanan
 /// (slide-up + fade) → indikator loading. Navigasi menunggu inisialisasi
 /// [SharedPreferences] yang sebenarnya, bukan progress palsu.
-class SplashPage extends StatefulWidget {
+class SplashPage extends ConsumerStatefulWidget {
   const SplashPage({super.key});
 
   @override
-  State<SplashPage> createState() => _SplashPageState();
+  ConsumerState<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashPageState extends State<SplashPage>
+class _SplashPageState extends ConsumerState<SplashPage>
     with SingleTickerProviderStateMixin {
   static const _duration = Duration(milliseconds: 2350);
 
@@ -101,7 +103,12 @@ class _SplashPageState extends State<SplashPage>
     final prefs = await _prefsFuture;
     if (!mounted) return;
     final seen = prefs.getBool('onboarding_seen') ?? false;
-    context.go(seen ? '/home' : '/onboarding');
+    if (!seen) {
+      context.go('/onboarding');
+      return;
+    }
+    final user = ref.read(authProvider);
+    context.go(user == null ? '/login' : '/home');
   }
 
   @override
@@ -252,7 +259,7 @@ class _SplashTagline extends StatelessWidget {
               fontStyle: FontStyle.italic,
               fontWeight: FontWeight.w500,
               letterSpacing: 0.2,
-              color: Color(0xFFF1DEC7),
+              color: Color(0xFFEDE8D8),
             ),
           ),
         ),
@@ -382,10 +389,10 @@ class _ArcPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..shader = const SweepGradient(
         colors: <Color>[
-          Color(0x00F3D89B),
-          Color(0xFFF3D89B),
-          Color(0xFFFFF3DE),
-          Color(0x00F3D89B),
+          Color(0x00D8C08A),
+          Color(0xFFD8C08A),
+          Color(0xFFF4EBD6),
+          Color(0x00D8C08A),
         ],
         stops: <double>[0, 0.55, 0.78, 1],
       ).createShader(rect);
@@ -412,9 +419,9 @@ class _SplashBackdrop extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: <Color>[
-                  Color(0xFF4A2112),
-                  Color(0xFF321409),
-                  Color(0xFF1C120E),
+                  Color(0xFF2E3328),
+                  Color(0xFF24261F),
+                  Color(0xFF171A14),
                 ],
                 stops: <double>[0, 0.42, 1],
               ),
@@ -429,7 +436,7 @@ class _SplashBackdrop extends StatelessWidget {
                 fit: BoxFit.cover,
                 alignment: Alignment.center,
                 cacheWidth: 900,
-                color: const Color(0xB32A1B13),
+                color: const Color(0xB324261F),
                 colorBlendMode: BlendMode.multiply,
                 filterQuality: FilterQuality.low,
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -442,9 +449,9 @@ class _SplashBackdrop extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: <Color>[
-                  Color(0x33241410),
-                  Color(0xB32A1B13),
-                  Color(0xF21C120E),
+                  Color(0x3324261F),
+                  Color(0xB324261F),
+                  Color(0xF2171A14),
                 ],
                 stops: <double>[0, 0.45, 1],
               ),

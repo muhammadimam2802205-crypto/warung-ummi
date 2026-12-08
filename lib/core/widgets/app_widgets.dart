@@ -97,7 +97,7 @@ class AppButton extends StatelessWidget {
                       width: 26,
                       height: 26,
                       decoration: const BoxDecoration(
-                        color: Color(0xFFFFF4E6),
+                        color: Color(0xFFF0EDE2),
                         shape: BoxShape.circle,
                       ),
                       alignment: Alignment.center,
@@ -637,7 +637,7 @@ class ProductImage extends StatelessWidget {
                         ),
                         boxShadow: const [
                           BoxShadow(
-                            color: Color(0x12241A14),
+                            color: Color(0x1224261F),
                             blurRadius: 18,
                             offset: Offset(0, 8),
                           ),
@@ -1322,22 +1322,32 @@ class CategoryChip extends StatelessWidget {
                   ]
                 : null,
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (emoji != null) ...[
-                Text(emoji!, style: const TextStyle(fontSize: 14)),
-                const SizedBox(width: 6),
-              ],
-              Text(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final labelText = Text(
                 label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                   color: selected ? AppColors.white : AppColors.brownSoft,
                 ),
-              ),
-            ],
+              );
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (emoji != null) ...[
+                    Text(emoji!, style: const TextStyle(fontSize: 14)),
+                    const SizedBox(width: 6),
+                  ],
+                  if (constraints.hasBoundedWidth)
+                    Flexible(child: labelText)
+                  else
+                    labelText,
+                ],
+              );
+            },
           ),
         ),
       ),
@@ -1871,9 +1881,9 @@ class _AppSkeletonState extends State<AppSkeleton>
           begin: Alignment(shift - 1, 0),
           end: Alignment(shift + 1, 0),
           colors: const <Color>[
-            Color(0xFFF6EADB),
-            Color(0xFFFFFCF6),
-            Color(0xFFF6EADB),
+            Color(0xFFEAE7DA),
+            Color(0xFFFBFAF3),
+            Color(0xFFEAE7DA),
           ],
           stops: const <double>[0.15, 0.5, 0.85],
         ),
@@ -1975,7 +1985,7 @@ void showAppSnack(
 }) {
   final messenger = ScaffoldMessenger.of(context);
   final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-  final accent = error ? const Color(0xFFFFB4A8) : const Color(0xFFF3D89B);
+  final accent = error ? const Color(0xFFF3B7AC) : const Color(0xFFE6D8AE);
   messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(
@@ -2003,8 +2013,8 @@ void showAppSnack(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: error
-                    ? const <Color>[Color(0xFF6E241C), Color(0xFF3A1511)]
-                    : const <Color>[Color(0xFF3B2A1F), Color(0xFF241710)],
+                    ? const <Color>[Color(0xFF5C2A22), Color(0xFF2E1C18)]
+                    : const <Color>[Color(0xFF3A3D33), Color(0xFF24261F)],
               ),
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
@@ -2013,7 +2023,7 @@ void showAppSnack(
               ),
               boxShadow: const <BoxShadow>[
                 BoxShadow(
-                  color: Color(0x4D1C120E),
+                  color: Color(0x4D171A14),
                   blurRadius: 26,
                   offset: Offset(0, 12),
                 ),

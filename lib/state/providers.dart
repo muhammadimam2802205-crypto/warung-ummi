@@ -50,9 +50,9 @@ class AuthNotifier extends Notifier<AppUser?> {
   }
 
   /// Masuk sebagai tamu: membuat (sekali) akun tamu lokal agar pengguna bisa
-  /// melihat menu dan mencoba alur pesanan tanpa mendaftar.
+  /// melihat menu. Tamu tidak boleh memesan sampai membuat akun asli.
   String? loginAsGuest() {
-    const guestEmail = 'tamu@kedaiummi.local';
+    const guestEmail = AppUser.guestEmail;
     AppUser? guest;
     for (final user in _store.users) {
       if (user.email == guestEmail) {
@@ -389,11 +389,12 @@ class AddressesNotifier extends Notifier<List<Address>> {
 
 // ---------------------------------------------------------------- CART
 
-final cartProvider = NotifierProvider<CartNotifier, List<CartItem>>(
-  CartNotifier.new,
+final cartProvider = NotifierProvider<CartService, List<CartItem>>(
+  CartService.new,
 );
 
-class CartNotifier extends Notifier<List<CartItem>> {
+/// Layanan keranjang: menyimpan item, kustomisasi racikan, dan jenis layanan.
+class CartService extends Notifier<List<CartItem>> {
   LocalStore get _store => ref.read(localStoreProvider);
 
   @override
@@ -408,6 +409,9 @@ class CartNotifier extends Notifier<List<CartItem>> {
     ProductVariant? variant,
     int qty = 1,
     String note = '',
+    int? unitPrice,
+    String customization = '',
+    ServiceType? serviceType,
   }) {
     final user = ref.read(authProvider);
     if (user == null) return;
@@ -417,7 +421,8 @@ class CartNotifier extends Notifier<List<CartItem>> {
       (item) =>
           item.productId == product.id &&
           (item.variantId ?? '') == variantKey &&
-          item.note == note,
+          item.note == note &&
+          item.customization == customization,
     );
     if (index >= 0) {
       final current = items[index];
@@ -432,9 +437,11 @@ class CartNotifier extends Notifier<List<CartItem>> {
           emoji: product.emoji,
           variantId: variant?.id,
           variantName: variant?.name,
-          unitPrice: product.price + (variant?.priceDelta ?? 0),
+          unitPrice: unitPrice ?? product.price + (variant?.priceDelta ?? 0),
           qty: qty,
           note: note,
+          customization: customization,
+          serviceType: serviceType,
         ),
       );
     }
@@ -540,6 +547,8 @@ class OrdersNotifier extends Notifier<List<Order>> {
               unitPrice: item.unitPrice,
               qty: item.qty,
               note: item.note,
+              customization: item.customization,
+              serviceType: item.serviceType,
             ),
           )
           .toList(),

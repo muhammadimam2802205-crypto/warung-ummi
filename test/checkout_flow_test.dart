@@ -56,12 +56,16 @@ Future<void> dismissSnackBars(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// Menambahkan produk pertama pada grid menu ke keranjang.
+/// Menambahkan produk pertama pada grid menu lewat panggung racik interaktif.
 Future<void> addFirstProductToCart(WidgetTester tester) async {
   await openTab(tester, 'Menu');
   await tester.tap(find.text('Kebab').last);
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Tambah ke Keranjang'));
+  await tester.tap(find.text('Racik & Pesan'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Tambahkan ke Keranjang'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byIcon(Icons.arrow_back_rounded).first);
   await tester.pumpAndSettle();
   await tester.tap(find.byIcon(Icons.arrow_back_rounded).first);
   await tester.pumpAndSettle();

@@ -13,7 +13,7 @@ class LocalStore {
 
   final SharedPreferences _prefs;
 
-  static const int _seedVersion = 3;
+  static const int _seedVersion = 4;
   static const String _seedKey = 'seed_version';
   static const String _sessionKey = 'session_user_id';
 

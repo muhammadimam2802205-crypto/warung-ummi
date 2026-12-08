@@ -386,7 +386,7 @@ class _RevenueHero extends StatelessWidget {
       child: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF3B2A1F), AppColors.espresso],
+            colors: [Color(0xFF3A3D33), AppColors.espresso],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),

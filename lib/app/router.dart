@@ -13,6 +13,7 @@ import '../features/admin/admin_settings_page.dart';
 import '../features/admin/dashboard_page.dart';
 import '../features/admin/product_form_page.dart';
 import '../features/admin/reports_page.dart';
+import '../features/assembly/assembly_page.dart';
 import '../features/auth/auth_pages.dart';
 import '../features/auth/login_page.dart';
 import '../features/cart/cart_page.dart';
@@ -37,6 +38,33 @@ final routerProvider = Provider<GoRouter>((ref) {
   });
   ref.onDispose(refresh.dispose);
 
+  /// Hanya izinkan tujuan internal yang aman, bukan URL eksternal.
+  String? safeNext(String? raw) {
+    if (raw == null) return null;
+    final value = raw.trim();
+    if (value.isEmpty || !value.startsWith('/') || value.startsWith('//')) {
+      return null;
+    }
+    final uri = Uri.tryParse(value);
+    if (uri == null || uri.hasScheme || uri.hasAuthority) return null;
+    final path = uri.path;
+    if (path == '/login' ||
+        path == '/register' ||
+        path == '/splash' ||
+        path == '/onboarding') {
+      return null;
+    }
+    return value;
+  }
+
+  bool isPublicLocation(String location) =>
+      location == '/home' ||
+      location == '/menu' ||
+      location.startsWith('/product/');
+
+  String loginLocation(GoRouterState state) =>
+      '/login?next=${Uri.encodeComponent(state.uri.toString())}';
+
   Page<void> detailPage(GoRouterState state, Widget child) {
     return KedaiTransitions.detail(key: state.pageKey, child: child);
   }
@@ -60,11 +88,20 @@ final routerProvider = Provider<GoRouter>((ref) {
 
       if (isStartupRoute) return null;
 
-      if (user == null) {
-        return isAuthRoute ? null : '/login';
+      // Belum masuk / tamu: menu & detail produk tetap terbuka.
+      if (user == null || user.isGuest) {
+        if (isAuthRoute || isPublicLocation(location)) return null;
+        return loginLocation(state);
       }
+
       if (isAuthRoute) {
-        return user.role == UserRole.admin ? '/admin' : '/home';
+        final requested = safeNext(state.uri.queryParameters['next']);
+        if (user.role == UserRole.admin) {
+          return requested != null && requested.startsWith('/admin')
+              ? requested
+              : '/admin';
+        }
+        return requested ?? '/home';
       }
       final isAdminRoute = location.startsWith('/admin');
       if (user.role == UserRole.admin && !isAdminRoute) return '/admin';
@@ -84,7 +121,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/login',
-        pageBuilder: (context, state) => slidePage(state, const LoginPage()),
+        pageBuilder: (context, state) => slidePage(
+          state,
+          LoginPage(next: state.uri.queryParameters['next']),
+        ),
       ),
       GoRoute(
         path: '/register',
@@ -147,6 +187,26 @@ final routerProvider = Provider<GoRouter>((ref) {
             heroTag: state.extra is String ? state.extra as String : null,
           ),
         ),
+      ),
+      GoRoute(
+        path: '/assemble/:id',
+        pageBuilder: (context, state) {
+          final query = state.uri.queryParameters;
+          final serviceType = ServiceType.values.firstWhere(
+            (type) => type.name == query['service'],
+            orElse: () => ServiceType.takeaway,
+          );
+          return detailPage(
+            state,
+            AssemblyPage(
+              productId: state.pathParameters['id']!,
+              initialServiceType: serviceType,
+              initialVariantId: query['variant'],
+              initialQty: int.tryParse(query['qty'] ?? '') ?? 1,
+              initialNote: query['note'] ?? '',
+            ),
+          );
+        },
       ),
       GoRoute(
         path: '/checkout',
